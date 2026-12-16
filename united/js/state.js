@@ -119,10 +119,12 @@ window.FIDS = window.FIDS || {};
         tabMode: 'rotate',       // 'rotate' | 'flight' | 'upgrades' | 'standbys'
         tabSec: 10,
         panelSec: 8,             // rotation speed of promos and boarding sub-views
+        promoMap: true,          // the route on a map
         promoTurn: true,         // "Arrival - Cleaning - Boarding": where the aircraft has got to
         promoApp: true,
         promoWifi: true,
         promoPass: true,
+        soloGroup: false,        // group 1 called on its own, without the next group beside it
         seatedSlide: false,      // "Groups 3-6 have a seat" slide during groups 1-2 (off until it matches the real screens)
         wifiMember: '$8',
         wifiNonMember: '$10',

@@ -46,6 +46,7 @@ No API keys and no accounts: everything is read from pages you open yourself, or
 | Upgrade and standby lists with capacity | united.com flight status |
 | Next departure from the gate | FlightView's airport departures |
 | Boarding groups and progress | set by hand, or advanced by the clock |
+| The route map | drawn here from public-domain outlines (Natural Earth, US Census Bureau) and OurAirports positions |
 
 Anything can still be typed in by hand in **Flight details** on the control page; tick **Freeze details** to stop an update
 from overwriting your edits.
@@ -54,6 +55,19 @@ Ten minutes after a flight leaves, the screen moves on to the next departure fro
 which FlightView put there. The amenities and the name lists belong to the flight that left, so they go with it, and
 boarding starts over. Turn it off under **Boarding**, or tick **Freeze details**. With the local feed running the feed does
 the rolling over instead, from the live departure board.
+
+## The route map
+
+Between promos the real screens show the flight's route on a blue map. That map is FlightAware's: United licenses it, and
+it is the same one on united.com's flight status page. It cannot be embedded here. FlightAware sells it to airlines as
+"Integrated Maps" under contract, and its other route to a flight's map, AeroAPI, needs a paid key that a static site
+has nowhere to keep. So the slide draws its own: state and country outlines, the larger lakes, and a dashed great-circle
+line between the two airports. It is the direct line, not the filed route the real one follows, and it carries no
+FlightAware name because none of it is theirs.
+
+The outlines and about 4,000 airport positions live in `united/js/mapdata.js`, which `tools/build_map_data.mjs` rebuilds
+from public-domain sources. A route with an airport missing from that table simply skips the slide. Turn it off under
+**Display**.
 
 ## United live data (one-click bookmark)
 

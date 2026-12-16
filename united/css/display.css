@@ -85,11 +85,11 @@ html, body {
   background: var(--tab-off); color: #fff; font-size: 37px; font-weight: 500;
 }
 .tab.on { background: var(--panel); color: var(--ink); }
-.panel { position: relative; background: var(--panel); color: var(--ink); padding: 22px 36px 20px; display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
-/* Tab change: a white veil fades in over the panel, the content swaps underneath, then it fades out. */
-.panel::after { content: ""; position: absolute; inset: 0; background: #fff; opacity: 0; transition: opacity .35s ease; pointer-events: none; }
-.panel.out::after { opacity: 1; }
-.tab { transition: background-color .35s ease, color .35s ease; }
+.panel { position: relative; background: var(--panel); color: var(--ink); min-height: 0; overflow: hidden; }
+/* One layer per view. A new one is laid over the old and fades in, so the two dissolve into each other. */
+.pv { position: absolute; inset: 0; background: var(--panel); padding: 22px 36px 20px; display: flex; flex-direction: column; }
+.pv.in { animation: pv-in .6s ease both; }
+@keyframes pv-in { from { opacity: 0; } }
 
 .p-title { font-size: 45px; font-weight: 500; padding-bottom: 8px; border-bottom: 4px solid var(--rule); letter-spacing: -0.3px; }
 .p-title sup { font-size: .5em; }
@@ -100,8 +100,9 @@ html, body {
 .am { display: flex; align-items: flex-start; gap: 14px; font-size: 37px; line-height: 1.15; }
 .am .ic { width: 40px; height: 40px; margin-top: 2px; }
 .am small { display: block; font-size: 23px; color: var(--ink-2); }
-.p-foot { margin-top: auto; display: flex; align-items: center; gap: 22px; }
-.p-foot img { width: 108px; height: 108px; image-rendering: pixelated; }
+/* The grey strip along the bottom of the Flight tab, edge to edge. */
+.p-foot { margin: auto -36px -20px; height: 138px; padding: 0 36px; background: var(--panel-2); display: flex; align-items: center; gap: 22px; }
+.p-foot img { width: 100px; height: 100px; image-rendering: pixelated; }
 .p-foot b { display: block; font-size: 35px; font-weight: 600; }
 .p-foot span { font-size: 23px; color: var(--ink-2); }
 .arrival { margin: auto -36px -20px; height: 120px; padding: 0 36px; background: var(--panel-2);
@@ -116,16 +117,18 @@ html, body {
 .avail { color: var(--avail); }
 .tbl { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; margin-top: 10px; }
 .th, .tr { display: grid; grid-template-columns: 1fr 130px 76px; align-items: center; }
-.th { font-size: 19px; color: var(--ink-2); padding-bottom: 2px; }
+.th { font-size: 19px; color: var(--ink-2); padding-bottom: 2px; min-height: 27px; }
+.th span:first-child { padding-left: 48px; }   /* over the names, which start after the number badge */
 .th span:nth-child(n+2), .tr span:nth-child(n+2) { text-align: center; }
 .tr { height: 48px; font-size: 27px; border-bottom: 2px solid #c8c8c4; }
 .tr .nm { display: flex; align-items: center; gap: 10px; white-space: nowrap; overflow: hidden; }
 .badge { display: inline-flex; width: 38px; height: 38px; align-items: center; justify-content: center; background: var(--ink); color: #fff; font-size: 23px; font-weight: 700; flex: none; }
 .tr .ic { width: 30px; height: 30px; }
-.tr.cl { background: var(--cleared); color: #fff; border-bottom-color: var(--panel); padding-left: 10px; font-weight: 600; }
+.tr.cl { background: var(--cleared); color: #fff; border-bottom-color: var(--panel); padding-left: 48px; font-weight: 600; }
 .legend { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; font-size: 23px; }
 .legend i { display: inline-block; width: 26px; height: 26px; background: var(--cleared); vertical-align: -4px; margin-right: 8px; }
 .legend small { font-size: 19px; color: var(--ink-2); }
+.legend small b { font-weight: 400; margin-left: 26px; }
 
 /* ---------- right panel ---------- */
 .right { position: relative; min-height: 0; overflow: hidden; background: var(--royal); }
@@ -138,15 +141,23 @@ html, body {
 .countdown .l2 { font-size: 243px; font-weight: 500; line-height: 1; margin: 6px 0 10px; letter-spacing: -4px; }
 
 .soon, .closed { background: var(--frame); }
-.rp.preboard { background: #2a2a2d; }
-.preboard ul { list-style: none; margin: 0; padding: 40px 64px; display: grid; gap: 34px; }
-.preboard li { display: flex; align-items: center; gap: 30px; font-size: 49px; font-weight: 500; line-height: 1.1; }
-.pb-ic { flex: none; width: 84px; height: 84px; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: #1d1d1f; }
-.pb-ic .ic { width: 58px; height: 58px; }
-.pb-yellow { background: #f3d467; }
-.pb-green { background: #9fd36a; }
-.pb-purple { background: #cdbdf0; }
-.pb-gs { background: #fff; border: 4px solid #1d1d1f; outline: 3px solid #fff; font-size: 35px; font-weight: 700; letter-spacing: 1px; }
+.rp.preboard { background: var(--frame); }
+.preboard ul { list-style: none; margin: 0; padding: 0 64px 0 76px; flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 32px; }
+.preboard li { display: flex; align-items: center; gap: 26px; font-size: 47px; font-weight: 500; line-height: 1.2; }
+.preboard sup { font-size: .5em; }
+.pb-ic { flex: none; width: 72px; height: 72px; display: flex; align-items: center; justify-content: center; color: #1d1d1f; }
+.pb-ic .ic { width: 50px; height: 50px; }
+.pb-yellow { background: #e9d877; }
+.pb-green { background: #8f9a35; }
+.pb-purple { background: #cfc8f6; }
+/* Global Services and 1K: a bookmark in a white-edged box, outlined for one and filled for the other. */
+.pb-mark { border: 3px solid #fff; background: #111; }
+.pb-mark i { width: 46px; height: 52px; padding-bottom: 10px; display: flex; align-items: center; justify-content: center; position: relative; z-index: 0;
+             font-style: normal; font-size: 23px; font-weight: 700; color: #fff; background: #fff;
+             clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%); }
+.pb-mark i::before { content: ""; position: absolute; inset: 3px 3px 5px; z-index: -1; background: #111; clip-path: inherit; }
+.pb-mark.solid i { color: #111; }
+.pb-mark.solid i::before { display: none; }
 .big { font-size: 93px; font-weight: 600; letter-spacing: -1px; }
 .sub { font-size: 43px; font-weight: 500; margin-top: 14px; max-width: 900px; }
 
@@ -165,12 +176,12 @@ html, body {
 .seatview .sub { color: var(--band); margin-top: 4px; font-weight: 600; }
 .seated { width: 680px; margin-top: 30px; }
 
-.final .inner { flex: 1; display: flex; }
-.final .center { align-items: flex-start; text-align: left; padding-left: 64px; }
-.final .big { font-size: 107px; }
+.final .inner { flex: 1; display: flex; background: var(--deep); }
+.final .center { align-items: flex-start; text-align: left; padding-left: 36px; }
+.final .big { font-size: 100px; font-weight: 500; }
 .final .stripes { display: flex; }
-.final .stripes i { display: block; width: 110px; background: var(--stripe-1); }
-.final .stripes i + i { width: 46px; background: var(--stripe-2); }
+.final .stripes i { display: block; width: 164px; background: var(--stripe-1); }
+.final .stripes i + i { width: 96px; background: var(--stripe-2); }
 
 /* "Arrival - Cleaning - Boarding": labels above the circles, one line through their centres. The link
    stretches, so the three steps stay evenly spread however wide the panel is. */
@@ -188,10 +199,44 @@ html, body {
 .promo ul { list-style: none; margin-top: 26px; font-size: 39px; line-height: 1.45; }
 .promo li::before { content: "\2022  "; }
 .promo .qr { position: absolute; top: 44px; right: 56px; width: 200px; height: 200px; background: #fff; padding: 12px; image-rendering: pixelated; }
-.prices { display: flex; gap: 22px; margin-top: 34px; }
-.price { background: #fff; color: var(--band); border-radius: 18px; padding: 16px 34px; text-align: center; }
-.price b { display: block; font-size: 93px; font-weight: 700; line-height: 1; }
-.price span { font-size: 23px; font-weight: 600; color: var(--ink-2); }
+/* "Stay connected": both prices in one brighter box. */
+.wifi h2 { font-size: 76px; }
+.wifi p { font-size: 41px; font-weight: 500; margin-top: 10px; }
+.wifi .prices { margin-top: 30px; background: #1672e6; border-radius: 6px; padding: 20px 34px 24px; display: grid; grid-template-columns: auto auto; gap: 4px 56px; }
+.wifi .prices > span { grid-column: 1 / -1; font-size: 29px; font-weight: 600; }
+.wifi .prices > div { display: flex; align-items: center; gap: 14px; }
+.wifi .prices b { font-size: 82px; font-weight: 700; line-height: 1; }
+.wifi .prices small { font-size: 23px; font-weight: 500; line-height: 1.15; }
+.wifi .prices sup { font-size: .6em; }
+.wifi .join { font-size: 35px; line-height: 1.25; margin-top: 30px; }
+
+/* The route map: land, state lines and lakes in blues, the route dashed across them. */
+.rp.map { background: #0c2f8c; }
+.map > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.m-land, .m-state { fill: #2f7bdc; stroke: #5d9cec; stroke-width: 1.5; stroke-linejoin: round; }
+.m-lake { fill: #0c2f8c; }
+.m-names text { fill: rgba(255,255,255,.5); font-size: 15px; font-weight: 600; letter-spacing: 3px; text-anchor: middle; }
+.m-route { fill: none; stroke: #fff; stroke-width: 5; stroke-dasharray: 20 14; stroke-linecap: round; }
+.m-dot { fill: #fff; }
+.map-tag { position: absolute; display: flex; align-items: center; gap: 10px; padding: 6px 18px 8px 14px; border-radius: 12px;
+           background: #7fb0f0; color: #fff; font-size: 39px; font-weight: 700; line-height: 1; }
+.map-tag .ic { width: 34px; height: 34px; }
+.map-credit { position: absolute; right: 10px; bottom: 6px; font-size: 13px; color: rgba(255,255,255,.6); }
+
+/* "And on the plane": the row sign over the seats. */
+.onplane .strip { background: var(--band); height: 110px; font-size: 64px; }
+.onplane .cabin { position: relative; flex: 1; background: #8e9ff2; overflow: hidden; }
+.seats { position: absolute; inset: 0; width: 100%; height: 100%; }
+.seats .bin { fill: #6f85ee; stroke: #5b72e6; stroke-width: 4; }
+.seats .latch { fill: #a9b6f6; }
+.seats .st rect { fill: #5b72e6; stroke: #8e9ff2; stroke-width: 5; }
+.seats .st.on rect { fill: var(--band); stroke: #fff; }
+.rowsign { position: absolute; top: 28px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 22px;
+           background: #fff; border-radius: 20px; padding: 8px 34px 12px; color: #9aa8f0; font-size: 58px; font-weight: 700; }
+.rowsign b { color: var(--band); font-size: 96px; line-height: 1; letter-spacing: -2px; }
+.rowsign .win { width: 26px; height: 40px; border-radius: 10px; background: #9aa8f0; }
+.rowsign .pick { color: var(--band); width: 84px; height: 84px; border: 4px solid #d9262b; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 -14px; }
+.rowsign .ic { width: 64px; height: 64px; color: #6f85ee; }
 .pass { margin-top: 34px; background: #f7f7f4; color: var(--ink); border-radius: 14px; width: 620px; padding: 22px 30px; display: grid; grid-template-columns: 1fr auto auto; gap: 24px; align-items: center; font-size: 35px; }
 .pass .route { font-weight: 600; }
 .pass .circ { border: 5px solid #d9262b; border-radius: 50%; padding: 12px 18px; text-align: center; line-height: 1.05; }
